@@ -1,7 +1,7 @@
 # Design System - MailRT
 
 ## Visión General
-**MailRT** es una aplicación web para procesar colas de correos. El diseño es sobrio, coherente y profesional, utilizando PrimeNG como base de componentes y TailwindCSS para un control estricto del espaciado y layout.
+**MailRT** es una aplicación web para procesar colas de correos. El diseño es sobrio, coherente y profesional, con inspiración en el tema predeterminado de PrimeNG, utilizando una paleta de colores corporativa personalizada y TailwindCSS para un control estricto del espaciado y layout.
 
 ---
 
@@ -17,25 +17,39 @@
 - Margen uniforme entre elementos: espacios múltiplos de 4px (4, 8, 12, 16, 24, 32px)
 - Botones con tamaño y espaciado consistente en todas las pantallas
 - Alineación vertical y horizontal predecible
-- Paleta de colores limitada y bien definida
+- Paleta de colores corporativa limitada y bien definida
 
 ---
 
-## 2. Paleta de Colores
+## 2. Paleta de Colores Corporativa
 
-Usamos el tema predeterminado de PrimeNG (Lara Light/Dark) con estos colores principales:
+### Colores Base
 
-| Uso | Color | Hex | TailwindCSS |
-|-----|-------|-----|------------|
-| Primario (Acciones) | Azul | `#3B82F6` | `blue-500` |
-| Éxito | Verde | `#10B981` | `emerald-500` |
-| Advertencia | Ámbar | `#F59E0B` | `amber-500` |
-| Error/Destrucción | Rojo | `#EF4444` | `red-500` |
-| Información | Cian | `#06B6D4` | `cyan-500` |
-| Fondo | Blanco/Gris claro | `#FFFFFF` / `#F9FAFB` | `white` / `gray-50` |
-| Borde | Gris | `#E5E7EB` | `gray-200` |
-| Texto Principal | Gris oscuro | `#111827` | `gray-900` |
-| Texto Secundario | Gris | `#6B7280` | `gray-500` |
+| Nombre | Hex | RGB | Uso | Clase Tailwind |
+|--------|-----|-----|-----|----------------|
+| **Negro Corporativo** | `#030606` | 3, 6, 6 | Texto principal, bordes oscuros | `text-gray-900` |
+| **Rojo Corporativo** | `#D9141F` | 217, 20, 31 | Errores, destrucción, alertas críticas | `red-600` |
+| **Marrón Natural** | `#8E704F` | 142, 112, 79 | Secundario, accents naturales | `amber-700` |
+| **Cian Turquesa 1** | `#08A8C8` | 8, 168, 200 | **DOMINANTE** - Acciones principales, links | `cyan-500` |
+| **Cian Turquesa 2** | `#03ABC1` | 3, 171, 193 | Hover del cian dominante, secundario | `cyan-600` |
+| **Oro/Amber** | `#F5AF21` | 245, 175, 33 | Advertencias, información importante | `amber-400` |
+
+### Sistema de Colores Extendido
+
+| Propósito | Color | Hex | Notas |
+|-----------|-------|-----|-------|
+| **Primario (Dominante)** | Cian Turquesa | `#08A8C8` | Botones principales, links activos, enfoque |
+| **Primario Hover** | Cian Oscuro | `#03ABC1` | Estado hover del botón primario |
+| **Error/Peligro** | Rojo Corporativo | `#D9141F` | Eliminar, errores, estados críticos |
+| **Advertencia** | Oro/Amber | `#F5AF21` | Pendiente, en progreso, atención requerida |
+| **Éxito** | Verde PrimeNG | `#10B981` | Enviado, completado, procesado correctamente |
+| **Info/Información** | Cian Claro | `#67E8F9` | Información adicional, tooltips |
+| **Texto Principal** | Negro Corporativo | `#030606` | Párrafos, labels, headings |
+| **Texto Secundario** | Gris | `#6B7280` | Helper text, descripciones |
+| **Fondo Primario** | Blanco | `#FFFFFF` | Fondo principal de cards y contenido |
+| **Fondo Secundario** | Gris Claro | `#F9FAFB` | Fondo alterno, secciones |
+| **Borde** | Gris Claro | `#E5E7EB` | Separadores, bordes de componentes |
+| **Borde Oscuro** | Gris Medio | `#D1D5DB` | Bordes destacados, inputs enfocados |
 
 ---
 
@@ -82,7 +96,7 @@ Basado en escala de 4px:
 
 ### 5.1 Botones
 
-#### Primario (Acciones principales)
+#### Primario (Acciones principales) - Cian Dominante
 ```html
 <p-button 
   label="Guardar" 
@@ -91,10 +105,11 @@ Basado en escala de 4px:
   [disabled]="false">
 </p-button>
 ```
-- Color: Azul (`#3B82F6`)
+- Color: Cian Dominante (`#08A8C8`)
+- Color Hover: Cian Oscuro (`#03ABC1`)
 - Padding: `12px 24px`
 - Border Radius: `6px`
-- Estado hover: Azul más oscuro
+- Texto: Blanco
 - Estado disabled: Gris con opacidad
 
 #### Secundario (Acciones menos críticas)
@@ -105,11 +120,24 @@ Basado en escala de 4px:
   [outlined]="true">
 </p-button>
 ```
-- Color: Contorno gris
+- Color Borde: Gris-300
+- Color Texto: Negro Corporativo (`#030606`)
 - Fondo: Transparente
 - Hover: Fondo gris claro
 
-#### Peligro/Destrucción
+#### Terciario (Marrón Natural)
+```html
+<p-button 
+  label="Ver detalles" 
+  class="p-button-info"
+  [text]="true">
+</p-button>
+```
+- Color: Marrón Natural (`#8E704F`)
+- Fondo: Transparente
+- Hover: Fondo marrón muy claro
+
+#### Peligro/Destrucción (Rojo Corporativo)
 ```html
 <p-button 
   label="Eliminar" 
@@ -118,7 +146,18 @@ Basado en escala de 4px:
   severity="danger">
 </p-button>
 ```
-- Color: Rojo (`#EF4444`)
+- Color: Rojo Corporativo (`#D9141F`)
+
+#### Advertencia (Oro/Amber)
+```html
+<p-button 
+  label="Reintentar" 
+  icon="pi pi-refresh"
+  class="p-button-warning"
+  severity="warning">
+</p-button>
+```
+- Color: Oro/Amber (`#F5AF21`)
 
 #### Tamaños Consistentes
 - **p**: `12px 24px` (estándar)
@@ -134,11 +173,12 @@ Basado en escala de 4px:
 </div>
 ```
 
-- Fondo: Blanco
+- Fondo: Blanco (`#FFFFFF`)
 - Borde: 1px gris-200
 - Sombra: Minimal (`shadow-sm`)
-- Padding interior: `24px` (m-6)
+- Padding interior: `24px` (p-6)
 - Border Radius: `8px` (rounded-lg)
+- Hover: Incremento sutil de sombra
 
 ### 5.3 Tablas (DataTable)
 
@@ -162,11 +202,12 @@ Basado en escala de 4px:
 </p-datatable>
 ```
 
-- Header: Fondo gris-100, texto bold
+- Header: Fondo gris-100, texto bold, texto negro corporativo
 - Filas alternas: Blanco / Gris-50
-- Hover: Fondo azul-50
+- Hover: Fondo cian muy claro
 - Padding celdas: `12px 16px`
 - Separadores: Gris-200
+- Bordes: Gris-200
 
 ### 5.4 Formularios
 
@@ -198,12 +239,13 @@ Basado en escala de 4px:
 </form>
 ```
 
-- Label: Gris-900, font-medium, 12px
+- Label: Negro Corporativo (`#030606`), font-medium, 12px
 - Espaciado entre campos: 24px (space-y-6)
 - Input Height: `40px`
 - Input Padding: `12px 16px`
 - Border: 1px gris-300
-- Focus: Borde azul-500
+- Focus Border: Cian Dominante (`#08A8C8`)
+- Focus Shadow: Cian suave
 
 ### 5.5 Estados (Badges/Tags)
 
@@ -214,13 +256,13 @@ Basado en escala de 4px:
 <p-tag value="Procesando" severity="info" class="m-1"></p-tag>
 ```
 
-| Estado | Color | Usar para |
-|--------|-------|-----------|
-| `success` | Verde | Correos enviados, procesado |
-| `warning` | Ámbar | Correos pendientes, cola |
-| `danger` | Rojo | Errores, fallos |
-| `info` | Cian | Información, procesando |
-| `secondary` | Gris | Archivado, inactivo |
+| Estado | Color | Hex | Usar para |
+|--------|-------|-----|-----------|
+| `success` | Verde | `#10B981` | Correos enviados, procesado |
+| `warning` | Oro/Amber | `#F5AF21` | Correos pendientes, cola |
+| `danger` | Rojo Corporativo | `#D9141F` | Errores, fallos críticos |
+| `info` | Cian Claro | `#67E8F9` | Información, procesando |
+| `secondary` | Gris | `#6B7280` | Archivado, inactivo |
 
 ---
 
@@ -250,6 +292,7 @@ Basado en escala de 4px:
 - Padding principal: `32px` (p-8)
 - Max-width: `7xl` (80rem)
 - Gap entre componentes: `24px` (space-y-6)
+- Fondo: Gris claro (`#F9FAFB`)
 
 ### 6.2 Header de Pantalla
 
@@ -259,6 +302,9 @@ Basado en escala de 4px:
   <p class="text-gray-600">Monitorea y procesa tu cola de envíos</p>
 </div>
 ```
+
+- Título: Negro Corporativo, font-bold, 32px
+- Subtítulo: Gris-600, 14px
 
 ### 6.3 Toolbar/Acciones
 
@@ -292,7 +338,7 @@ Basado en escala de 4px:
 
 ## 7. Temas PrimeNG
 
-Usar el tema **Lara Light** (predeterminado) con esta configuración:
+Usar el tema **Lara Light Blue** (predeterminado) personalizado con la paleta corporativa:
 
 ```json
 {
@@ -303,7 +349,31 @@ Usar el tema **Lara Light** (predeterminado) con esta configuración:
 }
 ```
 
-**Alternativa oscura disponible:** `lara-dark-blue` (mantiene coherencia)
+**Personalización de Variables CSS** (en `global.css`):
+
+```css
+/* Colores Corporativos */
+:root {
+  --primary-color: #08A8C8;           /* Cian Dominante */
+  --primary-dark: #03ABC1;            /* Cian Oscuro - Hover */
+  --danger-color: #D9141F;            /* Rojo Corporativo */
+  --warning-color: #F5AF21;           /* Oro/Amber */
+  --success-color: #10B981;           /* Verde */
+  --info-color: #67E8F9;              /* Cian Claro */
+  --neutral-color: #8E704F;           /* Marrón Natural */
+  
+  --text-color: #030606;              /* Negro Corporativo */
+  --text-color-secondary: #6B7280;    /* Gris */
+  
+  --surface-ground: #FFFFFF;          /* Blanco */
+  --surface-section: #F9FAFB;         /* Gris Claro */
+  --surface-border: #E5E7EB;          /* Borde Gris */
+  --surface-hover: #F3F4F6;           /* Hover Gris */
+  
+  --border-radius: 0.375rem;          /* 6px */
+  --border-radius-lg: 0.5rem;         /* 8px */
+}
+```
 
 ---
 
@@ -325,6 +395,8 @@ Usar **PrimeIcons** (incluido en PrimeNG):
 | Éxito | ✅ | `pi pi-check-circle` |
 | Error | ❌ | `pi pi-times-circle` |
 | Advertencia | ⚠️ | `pi pi-exclamation-triangle` |
+| Enviar | ✉️ | `pi pi-envelope` |
+| Reloj | 🕐 | `pi pi-clock` |
 
 ---
 
@@ -358,28 +430,32 @@ xl: 1280px
 ## 10. Temas de Pantallas MailRT
 
 ### 10.1 Dashboard
-- Resumen de estadísticas (cards con números)
+- Resumen de estadísticas (cards con números en cian dominante)
 - Gráfico de cola (últimas 24h)
 - Tabla de correos recientes
 - Indicadores de estado en tiempo real
+- Colores de indicadores: Verde (enviado), Amarillo (pendiente), Rojo (error)
 
 ### 10.2 Cola de Correos
 - Tabla principal con filtros
-- Estados: Pendiente, Procesando, Enviado, Error
+- Estados: Pendiente (amarillo), Procesando (cian claro), Enviado (verde), Error (rojo)
 - Acciones: Ver detalles, reintentar, eliminar
 - Paginación configurable
+- Barra de herramientas con botón primario cian
 
 ### 10.3 Detalles del Correo
 - Encabezados (De, Para, Asunto)
 - Preview del cuerpo (HTML seguro)
-- Historial de intentos
+- Historial de intentos con timeline
 - Logs de error (si aplica)
+- Botones de acción en cian dominante
 
 ### 10.4 Configuración
 - Ajustes de cola
 - Credenciales SMTP
 - Plantillas de correos
 - Logs y auditoría
+- Formularios consistentes con focus en cian
 
 ---
 
@@ -388,16 +464,21 @@ xl: 1280px
 ✅ **HACER:**
 - Usar espacios múltiplos de 4px
 - Botones con altura mínima 40px
-- Máximo 3 botones por fila
-- Títulos con margen inferior consistente
-- Cards con sombra suave y borde
+- Máximo 3 botones principales por fila
+- Títulos con margen inferior consistente (mb-4)
+- Cards con sombra suave y borde gris-200
+- Color primario: Cian Dominante (`#08A8C8`) para acciones principales
+- Colores corporativos para estados específicos
+- Tipografía consistente según tabla
 
 ❌ **NO HACER:**
-- Colores ad-hoc fuera de la paleta
+- Colores ad-hoc fuera de la paleta corporativa
 - Spacing arbitrario
 - Mezclar estilos de botones
 - Bordes de espesores diferentes
 - Fuentes de tamaño inconsistente
+- Usar cian para advertencias (usar oro/amber)
+- Overrides de estilos PrimeNG sin documentar
 
 ---
 
@@ -424,14 +505,14 @@ import { Component, Input } from '@angular/core';
           label="Ver" 
           icon="pi pi-eye" 
           (onClick)="onView()"
-          [text]="true" 
+          styleClass="p-button-primary p-button-sm"
           [rounded]="true">
         </p-button>
         <p-button 
           label="Reintentar" 
           icon="pi pi-refresh" 
           (onClick)="onRetry()"
-          [text]="true" 
+          severity="warning"
           [rounded]="true"
           *ngIf="email.estado === 'ERROR'">
         </p-button>
@@ -445,10 +526,10 @@ export class EmailCardComponent {
   
   getSeverity(estado: string) {
     const map: any = {
-      'PENDIENTE': 'warning',
-      'PROCESANDO': 'info',
-      'ENVIADO': 'success',
-      'ERROR': 'danger'
+      'PENDIENTE': 'warning',      // Oro/Amber
+      'PROCESANDO': 'info',        // Cian Claro
+      'ENVIADO': 'success',        // Verde
+      'ERROR': 'danger'            // Rojo Corporativo
     };
     return map[estado] || 'secondary';
   }
@@ -479,11 +560,12 @@ export default {
         '2xl': '32px',
       },
       colors: {
-        'primary': '#3B82F6',
-        'success': '#10B981',
-        'warning': '#F59E0B',
-        'danger': '#EF4444',
-        'info': '#06B6D4',
+        'primary-cyan': '#08A8C8',
+        'primary-cyan-dark': '#03ABC1',
+        'danger-red': '#D9141F',
+        'warning-amber': '#F5AF21',
+        'neutral-brown': '#8E704F',
+        'text-dark': '#030606',
       }
     }
   },
@@ -495,20 +577,128 @@ export default {
 
 ---
 
-## 14. Checklist para Diseñador
+## 14. Archivo styles.css Global
 
-- [ ] Todos los botones usan altura mínima de 40px
+```css
+/* Importar tema PrimeNG */
+@import 'primeng/resources/themes/lara-light-blue/theme.css';
+@import 'primeng/resources/primeng.css';
+@import 'primeicons/primeicons.css';
+
+/* Variables Corporativas */
+:root {
+  --primary-color: #08A8C8;
+  --primary-dark: #03ABC1;
+  --danger-color: #D9141F;
+  --warning-color: #F5AF21;
+  --success-color: #10B981;
+  --info-color: #67E8F9;
+  --neutral-color: #8E704F;
+  
+  --text-color: #030606;
+  --text-color-secondary: #6B7280;
+  
+  --surface-ground: #FFFFFF;
+  --surface-section: #F9FAFB;
+  --surface-border: #E5E7EB;
+  --surface-hover: #F3F4F6;
+  
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Override PrimeNG con colores corporativos */
+.p-button-primary {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.p-button-primary:hover {
+  background-color: var(--primary-dark) !important;
+  border-color: var(--primary-dark) !important;
+}
+
+.p-inputtext:focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 0.2rem rgba(8, 168, 200, 0.25) !important;
+}
+
+/* Tipografía Global */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--text-color);
+  background-color: var(--surface-section);
+}
+
+h1 { font-size: 32px; font-weight: 700; line-height: 40px; }
+h2 { font-size: 28px; font-weight: 700; line-height: 36px; }
+h3 { font-size: 24px; font-weight: 600; line-height: 32px; }
+p { font-size: 14px; font-weight: 400; line-height: 21px; }
+.text-sm { font-size: 12px; font-weight: 400; line-height: 18px; }
+
+/* Espaciado Consistente */
+.space-y-4 > * + * { margin-top: 16px; }
+.space-y-6 > * + * { margin-top: 24px; }
+
+/* Cards Estándar */
+.card {
+  background-color: var(--surface-ground);
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 1px 3px var(--shadow-color);
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 6px var(--shadow-color);
+}
+```
+
+---
+
+## 15. Checklist para Diseñador
+
+- [ ] Todos los botones primarios usan Cian Dominante (#08A8C8)
+- [ ] Botones de advertencia usan Oro/Amber (#F5AF21)
+- [ ] Botones de error usan Rojo Corporativo (#D9141F)
+- [ ] Todos los botones tienen altura mínima de 40px
 - [ ] Espacios entre elementos son múltiplos de 4px
-- [ ] Colores usan solo la paleta definida
+- [ ] Colores usan SOLO la paleta corporativa definida
 - [ ] Cards tienen borde gris-200 y sombra suave
 - [ ] Tipografía sigue la tabla especificada
 - [ ] Estados (success/warning/danger) son coherentes
 - [ ] Formularios tienen 24px de espaciado vertical
+- [ ] Inputs tienen focus en Cian Dominante
 - [ ] Responsive design en 3 breakpoints (mobile/tablet/desktop)
 - [ ] Consistencia entre pantallas principales
+- [ ] Tema PrimeNG Lara Light Blue aplicado
+- [ ] Paleta corporativa aplicada en global.css
 
 ---
 
-**Versión:** 1.0  
+**Versión:** 2.0  
 **Fecha:** 2026-06-21  
-**Framework:** Angular 21 + PrimeNG 21 + TailwindCSS 4
+**Framework:** Angular 21 + PrimeNG 21 + TailwindCSS 4  
+**Paleta:** Corporativa Personalizada  
+**Inspiración:** PrimeNG Lara Light Blue Theme
+
+---
+
+## Resumen Visual de Colores
+
+```
+🎨 COLORES CORPORATIVOS:
+
+Primario Dominante:  🔵 #08A8C8  (Cian Turquesa)
+Primario Hover:      🔵 #03ABC1  (Cian Oscuro)
+Error/Peligro:       🔴 #D9141F  (Rojo Corporativo)
+Advertencia:         🟡 #F5AF21  (Oro/Amber)
+Éxito:               🟢 #10B981  (Verde)
+Información:         🟦 #67E8F9  (Cian Claro)
+Neutral/Secundario:  🟫 #8E704F  (Marrón Natural)
+Texto Principal:     ⬛ #030606  (Negro Corporativo)
+Texto Secundario:    ⚫ #6B7280  (Gris)
+Fondo Claro:         ⚪ #FFFFFF  (Blanco)
+Fondo Sección:       🩶 #F9FAFB  (Gris Claro)
+Borde:               🩶 #E5E7EB  (Gris Borde)
+```
